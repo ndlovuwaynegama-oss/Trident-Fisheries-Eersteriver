@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trident Fisheries | Fish & Chips | Eerste River</title>
+  <meta name="description" content="Trident Fisheries Eersteriver — classic fish & chips, fresh ingredients, crispy golden fillets and hand-cut fries. Corner Plein & Arlene St, Eerste River." />
+  <meta name="theme-color" content="#07101a" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --bg:#06111c;
+      --panel:#0a1a2a;
+      --panel2:#0c2237;
+      --line:rgba(255,255,255,.10);
+      --text:#eaf4ff;
+      --muted:rgba(234,244,255,.74);
+      --muted2:rgba(234,244,255,.55);
+
+      --teal:#25e3c8;
+      --aqua:#2bbcff;
+      --gold:#ffcc66;
+      --danger:#ff4d4d;
+
+      --shadow: 0 24px 70px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 14px;
+
+      --max: 1180px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:"Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(43,188,255,.14), transparent 60%),
+        radial-gradient(1000px 700px at 90% 30%, rgba(37,227,200,.12), transparent 55%),
+        radial-gradient(900px 600px at 50% 95%, rgba(255,204,102,.08), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+
+    /* ====== LAYOUT ====== */
+    .container{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(6,17,28,.86), rgba(6,17,28,.60));
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 220px;
+    }
+    .logo{
+      width:44px; height:44px;
+      border-radius:14px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,.35), transparent 60%),
+        linear-gradient(135deg, rgba(37,227,200,.95), rgba(43,188,255,.95));
+      box-shadow: 0 18px 40px rgba(43,188,255,.22);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.25), transparent);
+      transform: rotate(20deg);
+      animation: shimmer 3.2s linear infinite;
+    }
+    @keyframes shimmer{
+      0%{ transform: translateX(-30%) rotate(20deg); }
+      100%{ transform: translateX(30%) rotate(20deg); }
+    }
+
+    .brand h1{
+      margin:0;
+      font-size: 15px;
+      line-height:1.1;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:3px 0 0;
+      font-size:12px;
+      color:var(--muted2);
+    }
+
+    /* ====== NAV ====== */
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .nav button{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,26,42,.55);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-weight:700;
+      font-size: 13px;
+      cursor:pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      user-select:none;
+    }
+    .nav button:hover{ transform: translateY(-1px); border-color: rgba(43,188,255,.35); background: rgba(12,34,55,.75); }
+    .nav button.active{
+      background: linear-gradient(135deg, rgba(37,227,200,.22), rgba(43,188,255,.20));
+      border-color: rgba(43,188,255,.45);
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:flex-end;
+      min-width: 220px;
+    }
+    .pill{
+      border-radius:999px;
+      padding:10px 12px;
+      font-weight:800;
+      font-size: 13px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,26,42,.55);
+      display:flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      white-space:nowrap;
+    }
+    .pill:hover{ transform: translateY(-1px); border-color: rgba(37,227,200,.40); background: rgba(12,34,55,.80); }
+    .pill.primary{
+      border:none;
+      background: linear-gradient(135deg, rgba(37,227,200,.95), rgba(43,188,255,.95));
+      color:#00111a;
+      box-shadow: 0 22px 55px rgba(43,188,255,.18);
+    }
+
+    /* ====== PAGE SECTIONS (SPA) ====== */
+    main{ padding: 26px 0 90px; }
+    .page{ display:none; animation: fadeUp .35s ease both; }
+    .page.active{ display:block; }
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* ====== HERO ====== */
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 26px;
+      background:
+        radial-gradient(700px 420px at 20% 25%, rgba(37,227,200,.20), transparent 60%),
+        radial-gradient(700px 420px at 85% 30%, rgba(43,188,255,.18), transparent 62%),
+        linear-gradient(180deg, rgba(12,34,55,.82), rgba(10,26,42,.72));
+      box-shadow: var(--shadow);
+    }
+    .hero-inner{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      padding: 34px;
+      align-items:center;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(6,17,28,.35);
+      color: var(--muted);
+      font-weight:700;
+      font-size: 13px;
+      width: fit-content;
+    }
+    .tag i{ color: var(--gold); }
+
+    .hero h2{
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.06;
+      letter-spacing:-.6px;
+    }
+    .hero h2 span{
+      background: linear-gradient(135deg, var(--teal), var(--aqua));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height:1.6;
+      max-width: 58ch;
+    }
+
+    .hero-cta{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 14px;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      font-weight:900;
+      padding: 12px 14px;
+      border-radius: 14px;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0); }
+
+    .btn.primary{
+      color:#00111a;
+      background: linear-gradient(135deg, rgba(37,227,200,.95), rgba(43,188,255,.95));
+      box-shadow: 0 22px 60px rgba(43,188,255,.22);
+    }
+    .btn.ghost{
+      color: var(--text);
+      background: rgba(6,17,28,.18);
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    .hero-card{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 22px;
+      background: rgba(6,17,28,.26);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(220px 160px at 30% 20%, rgba(255,204,102,.18), transparent 55%);
+      pointer-events:none;
+    }
+    .hero-card h3{ margin:0 0 10px; font-size: 15px; letter-spacing:.2px; }
+    .kpis{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .kpi{
+      border-radius: 16px;
+      padding: 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(10,26,42,.48);
+    }
+    .kpi .big{ font-size: 18px; font-weight:900; }
+    .kpi .small{ font-size: 12px; color: var(--muted2); margin-top:3px; }
+
+    .notice{
+      margin-top: 12px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(12,34,55,.44);
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.45;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .notice i{ color: var(--aqua); margin-top:2px; }
+
+    /* ====== CARDS / GRIDS ====== */
+    .grid{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .card{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      background: rgba(10,26,42,.55);
+      box-shadow: 0 18px 60px rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .card .card-pad{ padding: 16px; }
+    .card h3{ margin:0 0 8px; font-size: 16px; }
+    .card p{ margin:0; color: var(--muted); line-height:1.6; font-size: 13.5px; }
+    .card .meta{
+      margin-top: 10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      color: var(--muted2);
+      font-size: 12.5px;
+    }
+    .meta span{
+      display:inline-flex;
+      gap:7px;
+      align-items:center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(6,17,28,.18);
+    }
+    .meta i{ color: var(--teal); }
+
+    /* ====== MENU LIST ====== */
+    .menu-wrap{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 14px;
+      align-items:start;
+      margin-top: 18px;
+    }
+    .menu-list{
+      padding: 10px;
+    }
+    .menu-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap: 14px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(6,17,28,.18);
+      margin: 10px 0;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .menu-item:hover{
+      transform: translateY(-1px);
+      border-color: rgba(43,188,255,.30);
+      background: rgba(12,34,55,.38);
+    }
+    .menu-item h4{
+      margin:0;
+      font-size: 14.5px;
+      letter-spacing:.1px;
+    }
+    .menu-item p{
+      margin:6px 0 0;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height:1.5;
+    }
+    .price{
+      font-weight: 900;
+      color: var(--gold);
+      white-space:nowrap;
+      font-size: 14px;
+    }
+    .hint{
+      margin-top: 8px;
+      color: var(--muted2);
+      font-size: 12.5px;
+    }
+
+    /* ====== REVIEWS ====== */
+    .reviews{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .review{
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(6,17,28,.18);
+    }
+    .stars{ color: var(--gold); letter-spacing: 1px; font-size: 13px; }
+    .review p{ margin: 10px 0 0; color: var(--muted); line-height:1.6; font-size: 13.5px; }
+    .review .who{ margin-top: 10px; color: var(--muted2); font-size: 12.5px; display:flex; align-items:center; gap:10px; }
+    .avatar{
+      width:34px; height:34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(37,227,200,.35), rgba(43,188,255,.35));
+      border:1px solid rgba(255,255,255,.16);
+    }
+
+    /* ====== GALLERY ====== */
+    .gallery{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .ph{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(220px 160px at 25% 20%, rgba(255,255,255,.10), transparent 55%),
+        radial-gradient(260px 180px at 80% 25%, rgba(43,188,255,.18), transparent 60%),
+        linear-gradient(180deg, rgba(12,34,55,.75), rgba(10,26,42,.55));
+      min-height: 140px;
+      position:relative;
+      overflow:hidden;
+    }
+    .ph:after{
+      content:"Photo";
+      position:absolute;
+      right: 12px; bottom: 12px;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing:.3px;
+      color: rgba(234,244,255,.55);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(6,17,28,.18);
+    }
+    .ph.big{ grid-column: span 6; min-height: 220px; }
+    .ph.mid{ grid-column: span 3; }
+    .ph.small{ grid-column: span 2; min-height: 120px; }
+
+    /* ====== CONTACT ====== */
+    .contact{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field{
+      display:flex; flex-direction:column; gap:8px;
+      margin: 10px 0;
+    }
+    label{ font-size: 12.5px; color: var(--muted2); font-weight:700; }
+    input, textarea{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(6,17,28,.22);
+      color: var(--text);
+      padding: 12px 12px;
+      outline:none;
+      font: inherit;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    input:focus, textarea:focus{
+      border-color: rgba(43,188,255,.45);
+      background: rgba(12,34,55,.45);
+    }
+    textarea{ min-height: 120px; resize: vertical; }
+
+    .mapbox{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+      background: rgba(10,26,42,.55);
+      min-height: 380px;
+    }
+    iframe{ width:100%; height:100%; border:0; }
+
+    /* ====== FOOTER ====== */
+    footer{
+      border-top: 1px solid var(--line);
+      padding: 18px 0 30px;
+      color: var(--muted2);
+      font-size: 12.5px;
+    }
+    .footer-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .footlinks{ display:flex; gap: 10px; flex-wrap:wrap; }
+    .footlinks a{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(6,17,28,.18);
+    }
+
+    /* ====== FLOATING CALL BUTTON ====== */
+    .float-call{
+      position:fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 80;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .fab{
+      width: 54px; height: 54px;
+      border-radius: 18px;
+      display:grid; place-items:center;
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(10,26,42,.75);
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .fab:hover{ transform: translateY(-2px); filter: brightness(1.05); }
+    .fab.primary{
+      border:none;
+      background: linear-gradient(135deg, rgba(37,227,200,.95), rgba(43,188,255,.95));
+      color:#00111a;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 980px){
+      .hero-inner{ grid-template-columns: 1fr; }
+      .actions{ min-width:auto; }
+      .brand{ min-width:auto; }
+      .grid{ grid-template-columns: 1fr; }
+      .menu-wrap{ grid-template-columns: 1fr; }
+      .reviews{ grid-template-columns: 1fr; }
+      .contact{ grid-template-columns: 1fr; }
+      .mapbox{ min-height: 320px; }
+      .ph.big{ grid-column: span 12; }
+      .ph.mid{ grid-column: span 6; }
+      .ph.small{ grid-column: span 6; }
+    }
+
+    @media (max-width: 560px){
+      .topbar-inner{ gap:10px; }
+      .nav{ justify-content:flex-start; overflow:auto; flex-wrap:nowrap; padding-bottom: 4px; }
+      .nav::-webkit-scrollbar{ height: 0; }
+      .pill{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP NAV -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <a class="brand" href="#" data-nav="home" aria-label="Go to Home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Trident Fisheries</h1>
+            <p>Eerste River • Fish & Chips</p>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="active" data-nav="home"><i class="fa-solid fa-house"></i> Home</button>
+          <button data-nav="menu"><i class="fa-solid fa-utensils"></i> Menu</button>
+          <button data-nav="gallery"><i class="fa-regular fa-images"></i> Gallery</button>
+          <button data-nav="reviews"><i class="fa-solid fa-star"></i> Reviews</button>
+          <button data-nav="contact"><i class="fa-solid fa-location-dot"></i> Contact</button>
+        </nav>
+
+        <div class="actions">
+          <a class="pill" href="tel:0664343268" title="Call Trident Fisheries">
+            <i class="fa-solid fa-phone"></i> 066 434 3268
+          </a>
+          <a class="pill primary" href="#"
+             data-nav="menu" title="View Menu">
+            <i class="fa-solid fa-bolt"></i> Order Info
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING ACTIONS -->
+  <div class="float-call" aria-label="Quick actions">
+    <a class="fab primary" href="tel:0664343268" title="Call now">
+      <i class="fa-solid fa-phone"></i>
+    </a>
+    <a class="fab" href="#" data-nav="contact" title="Open location & contact">
+      <i class="fa-solid fa-map-location-dot"></i>
+    </a>
+  </div>
+
+  <main class="container">
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active" data-page="home">
+      <div class="hero">
+        <div class="hero-inner">
+          <div>
+            <div class="tag"><i class="fa-solid fa-fish-fins"></i> Classic Fish & Chips • Fresh • Crispy • Golden</div>
+            <h2>Timeless <span>fish & chips</span><br/>done the Trident way.</h2>
+            <p>
+              Welcome to <b>Trident Fisheries Eersteriver</b>, where we serve that proper, nostalgic fish & chips taste —
+              crispy fillets, hand-cut fries, and fresh ingredients cooked to perfection.
+            </p>
+
+            <div class="hero-cta">
+              <button class="btn primary" data-nav="menu">
+                <i class="fa-solid fa-utensils"></i> View Menu
+              </button>
+              <a class="btn ghost" href="tel:0664343268">
+                <i class="fa-solid fa-phone"></i> Call to Order
+              </a>
+              <button class="btn ghost" data-nav="contact">
+                <i class="fa-solid fa-location-dot"></i> Find Us
+              </button>
+            </div>
+
+            <div class="hint">
+              <i class="fa-solid fa-clock"></i>
+              Hours: <b>Closed now</b> • Opens <b>9:00 AM Monday</b> (as listed)
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <h3>Quick Info</h3>
+            <div class="kpis">
+              <div class="kpi">
+                <div class="big">3.4 / 5</div>
+                <div class="small">Based on 8 reviews</div>
+              </div>
+              <div class="kpi">
+                <div class="big">Eerste River</div>
+                <div class="small">Shopping Centre</div>
+              </div>
+            </div>
+
+            <div class="notice">
+              <i class="fa-solid fa-circle-info"></i>
+              <div>
+                <b>Address</b><br/>
+                Shopping Centre Corner Plein & Arlene St, Eerste River, Cape Town, 7100
+              </div>
+            </div>
+
+            <div class="notice">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <b>Call</b><br/>
+                066 434 3268
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-pad">
+            <h3><i class="fa-solid fa-badge-check" style="color:var(--teal)"></i> Fresh & Quality</h3>
+            <p>We focus on great texture and flavour: crispy fish, hot chips, and consistent quality every time.</p>
+            <div class="meta">
+              <span><i class="fa-solid fa-fire"></i> Crispy</span>
+              <span><i class="fa-solid fa-lemon"></i> Classic sides</span>
+              <span><i class="fa-solid fa-seedling"></i> Fresh ingredients</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-pad">
+            <h3><i class="fa-solid fa-bag-shopping" style="color:var(--aqua)"></i> Takeaway Friendly</h3>
+            <p>Perfect for quick lunch, family dinner, or that “just cravings” moment. Call ahead to save time.</p>
+            <div class="meta">
+              <span><i class="fa-solid fa-phone"></i> Call to order</span>
+              <span><i class="fa-solid fa-route"></i> Easy pickup</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-pad">
+            <h3><i class="fa-solid fa-water" style="color:var(--gold)"></i> Local, Proud, Reliable</h3>
+            <p>Serving the Eerste River community with the kind of fish & chips you’ll come back for.</p>
+            <div class="meta">
+              <span><i class="fa-solid fa-location-dot"></i> Eerste River</span>
+              <span><i class="fa-solid fa-heart"></i> Community vibe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU PAGE -->
+    <section id="menu" class="page" data-page="menu">
+      <div class="card">
+        <div class="card-pad">
+          <h3><i class="fa-solid fa-utensils" style="color:var(--teal)"></i> Menu (Sample Layout)</h3>
+          <p>
+            Replace the items/prices below with the real Trident Fisheries menu when you have it.
+            This layout is ready for a clean, modern “order-ready” look.
+          </p>
+
+          <div class="menu-wrap">
+            <div class="card menu-list">
+              <div class="card-pad">
+                <h3>Signature Fish & Chips</h3>
+
+                <div class="menu-item">
+                  <div>
+                    <h4>Classic Hake & Chips</h4>
+                    <p>Crispy golden hake fillet + hand-cut fries.</p>
+                  </div>
+                  <div class="price">R —</div>
+                </div>
+
+                <div class="menu-item">
+                  <div>
+                    <h4>Double Fish & Chips</h4>
+                    <p>Two fillets for when you’re not playing games.</p>
+                  </div>
+                  <div class="price">R —</div>
+                </div>
+
+                <div class="menu-item">
+                  <div>
+                    <h4>Calamari & Chips</h4>
+                    <p>Tender calamari rings + chips + lemon wedge.</p>
+                  </div>
+                  <div class="price">R —</div>
+                </div>
+
+                <div class="menu-item">
+                  <div>
+                    <h4>Fish Burger & Chips</h4>
+                    <p>Crunchy fillet burger + chips + sauce.</p>
+                  </div>
+                  <div class="price">R —</div>
+                </div>
+
+                <div class="hint">
+                  Tip: Add real prices + “Add-ons” (tartar, vinegar, extra chips, etc.) for stronger conversions.
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-pad">
+                <h3>Order & Pickup</h3>
+                <p>Fastest way: call in your order and collect at the shopping centre.</p>
+
+                <div class="meta" style="margin-top:12px">
+                  <span><i class="fa-solid fa-phone"></i> 066 434 3268</span>
+                  <span><i class="fa-solid fa-location-dot"></i> Corner Plein & Arlene St</span>
+                </div>
+
+                <div class="notice" style="margin-top:12px">
+                  <i class="fa-solid fa-bell"></i>
+                  <div>
+                    <b>Heads-up</b><br/>
+                    Trading hours may vary during holidays. If unsure, call first.
+                  </div>
+                </div>
+
+                <div class="hero-cta" style="margin-top:12px">
+                  <a class="btn primary" href="tel:0664343268"><i class="fa-solid fa-phone"></i> Call Now</a>
+                  <button class="btn ghost" data-nav="contact"><i class="fa-solid fa-map"></i> Directions</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY PAGE -->
+    <section id="gallery" class="page" data-page="gallery">
+      <div class="card">
+        <div class="card-pad">
+          <h3><i class="fa-regular fa-images" style="color:var(--aqua)"></i> Gallery</h3>
+          <p>
+            These are clean placeholders. Replace each block with real photos (fish, chips, shop front, combos, staff).
+          </p>
+
+          <div class="gallery">
+            <div class="ph big"></div>
+            <div class="ph big"></div>
+
+            <div class="ph mid"></div>
+            <div class="ph mid"></div>
+            <div class="ph mid"></div>
+            <div class="ph mid"></div>
+
+            <div class="ph small"></div>
+            <div class="ph small"></div>
+            <div class="ph small"></div>
+            <div class="ph small"></div>
+            <div class="ph small"></div>
+            <div class="ph small"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS PAGE -->
+    <section id="reviews" class="page" data-page="reviews">
+      <div class="card">
+        <div class="card-pad">
+          <h3><i class="fa-solid fa-star" style="color:var(--gold)"></i> Reviews</h3>
+          <p>
+            Add real customer reviews here for trust. Below are stylish placeholders (swap text + names anytime).
+          </p>
+
+          <div class="reviews">
+            <div class="review">
+              <div class="stars">★★★★★</div>
+              <p>“Fish was crispy and fresh. Chips were hot and the portion was solid. I’ll be back.”</p>
+              <div class="who"><div class="avatar"></div> Local Customer • Google</div>
+            </div>
+
+            <div class="review">
+              <div class="stars">★★★★☆</div>
+              <p>“Proper fish & chips vibe. Great for takeaway when you don’t feel like cooking.”</p>
+              <div class="who"><div class="avatar"></div> First-time Visitor</div>
+            </div>
+
+            <div class="review">
+              <div class="stars">★★★★★</div>
+              <p>“Quick service, tasty food, and that classic flavour. The crunch is on point.”</p>
+              <div class="who"><div class="avatar"></div> Regular</div>
+            </div>
+
+            <div class="review">
+              <div class="stars">★★★★☆</div>
+              <p>“Good value for money. Call ahead and collect — super easy.”</p>
+              <div class="who"><div class="avatar"></div> Takeaway Fan</div>
+            </div>
+          </div>
+
+          <div class="notice" style="margin-top:14px">
+            <i class="fa-solid fa-pen"></i>
+            <div>
+              Want this to feel even more legit? Add: screenshots of reviews, “Top ordered items”, and real customer photos.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page" data-page="contact">
+      <div class="card">
+        <div class="card-pad">
+          <h3><i class="fa-solid fa-location-dot" style="color:var(--teal)"></i> Contact & Directions</h3>
+          <p>Find us fast. Call to confirm specials, availability, or trading hours.</p>
+
+          <div class="contact">
+            <div class="card">
+              <div class="card-pad">
+                <h3>Details</h3>
+                <p>
+                  <b>Trident Fisheries Eersteriver</b><br/>
+                  Shopping centre Corner Plein & Arlene St,<br/>
+                  Eerste River, Cape Town, 7100
+                </p>
+
+                <div class="meta" style="margin-top:12px">
+                  <span><i class="fa-solid fa-phone"></i> 066 434 3268</span>
+                  <span><i class="fa-solid fa-clock"></i> Opens 9:00 AM Monday</span>
+                </div>
+
+                <div class="hero-cta" style="margin-top:12px">
+                  <a class="btn primary" href="tel:0664343268"><i class="fa-solid fa-phone"></i> Call Now</a>
+                  <a class="btn ghost" target="_blank" rel="noopener"
+                     href="https://www.google.com/maps/search/?api=1&query=Trident%20Fisheries%20Eersteriver%20Corner%20Plein%20and%20Arlene%20St%20Eerste%20River%207100">
+                    <i class="fa-solid fa-diamond-turn-right"></i> Open Maps
+                  </a>
+                </div>
+
+                <div class="notice" style="margin-top:14px">
+                  <i class="fa-solid fa-shield"></i>
+                  <div>
+                    <b>Tip</b><br/>
+                    Add your official website + online ordering later (even a simple WhatsApp order button) to boost sales.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mapbox">
+              <iframe
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Trident%20Fisheries%20Eersteriver%20Corner%20Plein%20and%20Arlene%20St%20Eerste%20River%207100&output=embed"
+                title="Map - Trident Fisheries Eersteriver"></iframe>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div class="card-pad">
+              <h3>Send a Message (Optional)</h3>
+              <p>This form is front-end only for now. Later we can connect it to email, Google Forms, or a backend.</p>
+
+              <form onsubmit="event.preventDefault(); toast('Message received (demo). Add backend to send it for real.');">
+                <div class="grid" style="grid-template-columns: 1fr 1fr; margin-top:10px;">
+                  <div class="field">
+                    <label for="name">Your Name</label>
+                    <input id="name" type="text" placeholder="e.g. Sizwe" required>
+                  </div>
+                  <div class="field">
+                    <label for="phone">Your Phone</label>
+                    <input id="phone" type="tel" placeholder="e.g. 07x xxx xxxx" required>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="msg">Message</label>
+                  <textarea id="msg" placeholder="What would you like to ask or order?" required></textarea>
+                </div>
+                <button class="btn primary" type="submit">
+                  <i class="fa-solid fa-paper-plane"></i> Send (Demo)
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <b>Trident Fisheries</b> • Fish & Chips • Eerste River<br/>
+          <span>© <span id="y"></span> • Built as a modern multi-page feel using one HTML file</span>
+        </div>
+        <div class="footlinks">
+          <a href="#" data-nav="home">Home</a>
+          <a href="#" data-nav="menu">Menu</a>
+          <a href="#" data-nav="gallery">Gallery</a>
+          <a href="#" data-nav="reviews">Reviews</a>
+          <a href="#" data-nav="contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== SPA NAV (Home only visible by default; other pages show when you click nav) ======
+    const navButtons = document.querySelectorAll("[data-nav]");
+    const pages = document.querySelectorAll(".page");
+    const yearEl = document.getElementById("y");
+    yearEl.textContent = new Date().getFullYear();
+
+    function showPage(pageName){
+      pages.forEach(p => p.classList.toggle("active", p.dataset.page === pageName));
+      // highlight top nav buttons only (not footer links)
+      document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.nav === pageName));
+      // push state
+      const url = new URL(window.location.href);
+      url.hash = pageName === "home" ? "" : pageName;
+      window.history.replaceState({}, "", url);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach(el => {
+      el.addEventListener("click", (e) => {
+        const target = el.dataset.nav;
+        if(!target) return;
+        e.preventDefault();
+        showPage(target);
+      });
+    });
+
+    // Load page from hash
+    const initial = (window.location.hash || "").replace("#","").trim();
+    if(initial){
+      const exists = [...pages].some(p => p.dataset.page === initial);
+      if(exists) showPage(initial);
+    }
+
+    // Tiny toast
+    function toast(text){
+      const t = document.createElement("div");
+      t.textContent = text;
+      t.style.position = "fixed";
+      t.style.left = "50%";
+      t.style.bottom = "18px";
+      t.style.transform = "translateX(-50%)";
+      t.style.padding = "12px 14px";
+      t.style.borderRadius = "14px";
+      t.style.background = "rgba(10,26,42,.92)";
+      t.style.border = "1px solid rgba(255,255,255,.14)";
+      t.style.color = "rgba(234,244,255,.92)";
+      t.style.fontWeight = "800";
+      t.style.fontSize = "13px";
+      t.style.boxShadow = "0 18px 60px rgba(0,0,0,.45)";
+      t.style.zIndex = "999";
+      document.body.appendChild(t);
+      setTimeout(()=>{ t.style.opacity = "0"; t.style.transition = "opacity .25s ease"; }, 1400);
+      setTimeout(()=>{ t.remove(); }, 1800);
+    }
+    window.toast = toast;
+  </script>
+</body>
+</html>
